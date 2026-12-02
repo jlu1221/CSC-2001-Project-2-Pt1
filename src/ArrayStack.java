@@ -1,12 +1,12 @@
 import java.util.NoSuchElementException;
 
-public class ArrayStack {
+public class ArrayStack<T> {
     // using Object allows the stack to hold different kinds of objects
-    private Object[] items;
+    private T[] items;
     private int size;
 
     public ArrayStack() {
-        items = new Object[10];
+        items = (T[]) new Object[10];
         size = 0;
     }
     // push method
@@ -14,11 +14,12 @@ public class ArrayStack {
     // this will not return anything
     // Example: pushing 2 -> stack: 2
 
-    public void push(Object value) {
+    @SuppressWarnings("unchecked")
+    public void push(T value) {
         // check whether the array is full, if so, double the array size
         if (size == items.length) {
             // create new array with the size double
-            Object[] newItems = new Object[items.length * 2];
+            T[] newItems = (T[]) new Object[items.length * 2];
 
             // copy old array into new
             for (int i = 0; i < size; i++) {
@@ -39,14 +40,15 @@ public class ArrayStack {
     // if the stack is empty, this method should throw an NoSuchElementException
     // Example: pop 2 (Stack: 2) -> stack: empty
 
-    public Object pop() {
+    public T pop() {
 
         // check for empty array first
         if (size == 0) {
             throw new NoSuchElementException();
         }
 
-        Object value = items[size - 1];
+        T value = items[size - 1];
+        items[size - 1] = null;
         size--;
 
         return value;
@@ -56,7 +58,7 @@ public class ArrayStack {
     // if the stack is empty this method should throw an NoSuchElementException
     // Example: peek 2 (stack: 2) -> 2
 
-    public Object peek() {
+    public T peek() {
 
         // check for empty array first
         if (size == 0) {

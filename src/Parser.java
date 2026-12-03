@@ -5,7 +5,6 @@ public class Parser {
     // Input: A postfix expression as a String
     // Output: The AST representing the expression
     // String, the postfix expression
-    // Example: parsePostfix("2 3 +") creates a tree for 2 + 3.
 
     public static AST parsePostfix(String input) {
         String[] tokens = tokenize(input);
@@ -26,7 +25,7 @@ public class Parser {
      // Input: An infix expression as a String
      // Output: The AST representing the expression
      // input: String, the infix expression
-     // Example: parseInfix("2 * ( 3 + 4 )") creates a tree that evaluates to 14.
+
     public static AST parseInfix(String input) {
         String[] tokens = tokenize(input);
 
@@ -109,7 +108,6 @@ public class Parser {
      // Input: An expression as a String
      // Output: An array of tokens
      // input: String, the expression to split
-     // Example: "2 3 +" becomes ["2", "3", "+"].
 
     private static String[] tokenize(String input) {
         if (input == null || input.trim().isEmpty()) {
@@ -123,7 +121,6 @@ public class Parser {
      // Input: A token as a String
      // Output: A NumNode containing the parsed double
      // token: String, the number to parse
-     // Example: "2.5" becomes a NumNode containing 2.5.
 
     private static AST parseNumber(String token) {
         try {
@@ -137,7 +134,6 @@ public class Parser {
      // Input: A token as a String
      // Output: true if the token is an operator; otherwise, false
      // token: String, the token to check
-     // Example: isOperator("+") returns true.
 
     private static boolean isOperator(String token) {
         return token.equals("+")
@@ -152,7 +148,6 @@ public class Parser {
      // Input: A supported operator as a String
      // Output: An integer representing precedence
      // operator: String, the operator to check
-     // Example: precedence("^") returns 3.
 
     private static int precedence(String operator) {
         if (operator.equals("^")) {
@@ -173,7 +168,6 @@ public class Parser {
      // Output: true if the stacked operator should be applied first
      // stacked: String, the operator on top of the stack
      // incoming: String, the operator currently being processed
-     // Example: shouldApply("*", "+") returns true.
  
     private static boolean shouldApply(String stacked, String incoming) {
         int stackedPrecedence = precedence(stacked);
@@ -184,15 +178,12 @@ public class Parser {
                 && !incoming.equals("^"));
     }
 
-    /*
-     * Purpose: Build an operator node from the top two expressions.
-     * Input: An operator and a stack of AST expressions
-     * Output: None; pushes the new node onto the expression stack
-     * @param operator: String, the operator to apply
-     * @param expressions: ArrayStack<AST>, the stack of expressions
-     * Example: applying "-" to a stack containing 10 and 3 creates 10 - 3.
-     * Throws: IllegalArgumentException if fewer than two operands are present.
-     */
+     // Purpose: Build an operator node from the top two expressions.
+     // Input: An operator and a stack of AST expressions
+     // Output: None; pushes the new node onto the expression stack
+     // @param operator: String, the operator to apply
+     // @param expressions: ArrayStack<AST>, the stack of expressions
+
     private static void applyOperator(
             String operator, ArrayStack<AST> expressions) {
 
@@ -206,13 +197,11 @@ public class Parser {
         expressions.push(new BinopNode(operator, left, right));
     }
 
-    /*
-     * Purpose: Check whether an operator stack contains an opening parenthesis.
-     * Input: A stack of operators
-     * Output: true if an opening parenthesis exists; otherwise, false
-     * @param operators: ArrayStack<String>, the operator stack
-     * Example: a stack containing "(" returns true.
-     */
+     // Purpose: Check whether an operator stack contains an opening parenthesis.
+     // Input: A stack of operators
+     // Output: true if an opening parenthesis exists; otherwise, false
+     // @param operators: ArrayStack<String>, the operator stack
+
     private static boolean hasOpenParen(ArrayStack<String> operators) {
         ArrayStack<String> temporary = new ArrayStack<>();
         boolean found = false;
@@ -234,14 +223,11 @@ public class Parser {
         return found;
     }
 
-    /*
-     * Purpose: Return the final AST when exactly one expression remains.
-     * Input: A stack of AST expressions
-     * Output: The single remaining AST
-     * @param expressions: ArrayStack<AST>, the expression stack
-     * Example: a stack containing one NumNode returns that node.
-     * Throws: IllegalArgumentException if the stack has too many or too few items.
-     */
+     // Purpose: Return the final AST when exactly one expression remains.
+     // Input: A stack of AST expressions
+     // Output: The single remaining AST
+     // @param expressions: ArrayStack<AST>, the expression stack
+
     private static AST finishExpression(ArrayStack<AST> expressions) {
         if (expressions.isEmpty()) {
             throw new IllegalArgumentException("insufficient operands");

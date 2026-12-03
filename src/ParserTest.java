@@ -140,14 +140,12 @@ public class ParserTest {
         assertInfixError("2 + 3 )", "mismatched close paren");
     }
 
-    /*
-     * Purpose: Check the exception message for an invalid postfix expression.
-     * Input: A postfix expression and its expected error message
-     * Output: None
-     * @param input: String, the expression to test
-     * @param message: String, the expected exception message
-     * Example: an empty expression should have the message "empty input".
-     */
+     // Purpose: Check the exception message for an invalid postfix expression.
+     // Input: A postfix expression and its expected error message
+     // Output: None
+     // @param input: String, the expression to test
+     // @param message: String, the expected exception message
+
     private void assertPostfixError(String input, String message) {
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
@@ -157,14 +155,12 @@ public class ParserTest {
         assertEquals(message, exception.getMessage());
     }
 
-    /*
-     * Purpose: Check the exception message for an invalid infix expression.
-     * Input: An infix expression and its expected error message
-     * Output: None
-     * @param input: String, the expression to test
-     * @param message: String, the expected exception message
-     * Example: an empty expression should have the message "empty input".
-     */
+     //Purpose: Check the exception message for an invalid infix expression.
+     //Input: An infix expression and its expected error message
+     // Output: None
+     // @param input: String, the expression to test
+     // @param message: String, the expected exception message
+
     private void assertInfixError(String input, String message) {
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,

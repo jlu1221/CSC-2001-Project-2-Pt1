@@ -7,7 +7,7 @@ public class BinopNode implements AST {
     // Input: An operator and two AST children
     // Output: A new BinopNode
     // left: AST, right: AST
-    // Example: a "+" node with children 2 and 3 represent 2 + 3
+
     public BinopNode(String operator, AST left, AST right) {
         this.operator = operator;
         this.left = left;
@@ -17,7 +17,6 @@ public class BinopNode implements AST {
     // Purpose: Evaluate both children and apply this node's operator
     // Input: None
     // Output: double
-    // Example: a "+" node with children 2 and 3 evaluates to 5
 
     @Override
     public double eval() {
